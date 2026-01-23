@@ -1,0 +1,94 @@
+.languages {
+  background: linear-gradient(180deg, #f8f9fa 0%, #f0f6ff 100%);
+}
+
+.languages-subtitle {
+  text-align: center;
+  color: #7f8c8d;
+  margin-top: -0.25rem;
+  margin-bottom: 1rem;
+}
+
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.language-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  padding: 1rem 1.25rem;
+}
+
+.lang-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.lang-flag {
+  font-size: 1.5rem;
+}
+
+.lang-name {
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.lang-body {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hello-pill {
+  display: inline-block;
+  background: #f0f6ff;
+  color: #1f5fbf;
+  border: 1px solid #e0efff;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-weight: 600;
+}
+
+.level-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.level-badge {
+  background: #eef6ff;
+  color: #1f5fbf;
+  border: 1px solid #d9eaff;
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  font-weight: 600;
+}
+
+.level-bar {
+  height: 8px;
+  background: #ecf0f1;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.level-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5dade2, #3498db);
+}
+
+.languages-note {
+  text-align: center;
+  color: #7f8c8d;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .languages-grid {
+    grid-template-columns: 1fr;
+  }
+}

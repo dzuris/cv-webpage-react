@@ -1,0 +1,135 @@
+{
+  "basicInfo": {
+    "shortName": "Adam Dzurilla",
+    "nameWithDegree": "Bc. Adam Dzurilla",
+    "location": "Brno, Czech Republic",
+    "email": "adamdzurilla19@gmail.com",
+    "role": "Student, Developer"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact",
+    "languages": "Languages"
+  },
+  "about": {
+    "title": "About Me",
+    "tagline": "Building clean, performant products.",
+    "locationLabel": "Location",
+    "emailLabel": "Email",
+    "roleLabel": "Role",
+    "ageLabel": "Age",
+    "strengths": {
+      "problemSolving": "Problem solving",
+      "teamCollaboration": "Team collaboration",
+      "ownership": "Ownership",
+      "continuousLearning": "Continuous Learning",
+      "cleanCode": "Clean Code"
+    }
+  },
+  "experience": {
+    "title": "Experience",
+    "job4": {
+      "position": "Summer Work & Travel Program",
+      "company": "Hospitality Group",
+      "duration": "05/2025 - 08/2025",
+      "description": "Summer work and travel program in United States, hospitality.",
+      "location": "West Dennis, Massachusets, USA"
+    },
+    "job3": {
+      "position": "AI/ML engineer",
+      "company": "Mesonify",
+      "duration": "01/2025 - 05/2025",
+      "description": "Implementing AI models and data analyzing for Manufacturing Execution Systems",
+      "location": "Brno, Czech Republic"
+    },
+    "job2": {
+      "position": "Summer Work & Travel Program",
+      "company": "Billy's by the Bay",
+      "duration": "06/2024 - 09/2024",
+      "description": "Summer work and travel program in United States, hospitality.",
+      "location": "Greenport, New York, USA"
+    },
+    "job1": {
+      "position": "Research for the University",
+      "company": "BUT",
+      "duration": "09/2023 - 02/2024",
+      "description": "Project for improving searching in Czech chronicles using Artificial Intelligence",
+      "location": "Brno, Czech Republic"
+    }
+  },
+  "education": {
+    "title": "Education",
+    "eduBrnoMasters": {
+      "link": "https://www.fit.vut.cz/.en",
+      "faculty": "Faculty of Information Technology, Master degree",
+      "school": "BUT",
+      "location": "Brno, Czech Republic",
+      "duration": "09/2023 - Present"
+    },
+    "eduNicosia": {
+      "link": "https://www.ucy.ac.cy/?lang=en",
+      "faculty": "Department of Computer Science, Master degree",
+      "school": "University of Cyprus",
+      "location": "Nicosia, Cyprus",
+      "duration": "09/2025 - 12/2025"
+    },
+    "eduBrnoBachelor": {
+      "link": "https://www.fit.vut.cz/.en",
+      "faculty": "Faculty of Information Technology, Bachelor degree",
+      "school": "BUT",
+      "location": "Brno, Czech Republic",
+      "duration": "09/2020 - 08/2023"
+    },
+    "eduHlinska": {
+      "faculty": "High School",
+      "school": "Gymnázium Hlinská 29",
+      "location": "Zilina, Slovakia",
+      "duration": "09/2016 - 05/2020"
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "frameworks": "Frameworks",
+    "languages": "Languages",
+    "tools": "Tools & Others"
+  },
+  "projects": {
+    "title": "Projects",
+    "project1": {
+      "name": "Zmenárka",
+      "description": "A program for exchange companies, now in use in two companies in Slovakia"
+    },
+    "project2": {
+      "name": "Mobilflex",
+      "description": "A webpage for electronic devices service"
+    },
+    "project3": {
+      "name": "Learn New Words!",
+      "description": "Web application for learning foreign words vocabulary"
+    },
+    "project4": {
+      "name": "BSEC Hackhatlon",
+      "description": "Creating AI model for traffic prediction in Brno city"
+    },
+    "viewProject": "View Project →"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "description": "Feel free to reach out to me for any opportunities or collaborations.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "languages": {
+    "title": "Languages",
+    "subtitle": "Friendly greetings.",
+    "note": "Levels are indicative."
+  },
+  "footer": {
+    "copyright": "All rights reserved."
+  }
+}

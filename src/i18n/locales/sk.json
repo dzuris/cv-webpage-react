@@ -1,0 +1,135 @@
+{
+  "basicInfo": {
+    "shortName": "Adam Dzurilla",
+    "nameWithDegree": "Bc. Adam Dzurilla",
+    "location": "Brno, Česká Republika",
+    "email": "adamdzurilla19@gmail.com",
+    "role": "Študent, Vývojár"
+  },
+  "nav": {
+    "home": "Domov",
+    "about": "O mne",
+    "projects": "Projekty",
+    "contact": "Kontakt",
+    "languages": "Jazyky"
+  },
+  "about": {
+    "title": "O mne",
+    "tagline": "Vývoj čistých, výkonných produktov.",
+    "locationLabel": "Lokalita",
+    "emailLabel": "Email",
+    "roleLabel": "Pozícia",
+    "ageLabel": "Vek",
+    "strengths": {
+      "problemSolving": "Riešenie problémov",
+      "teamCollaboration": "Spolupráca",
+      "ownership": "Proaktivita",
+      "continuousLearning": "Učenlivosť"
+    }
+  },
+  "experience": {
+    "title": "Skúsenosti",
+    "job4": {
+      "position": "Summer Work & Travel Program",
+      "company": "Hospitality Group",
+      "duration": "05/2025 - 08/2025",
+      "description": "Summer work and travel program v USA, gastro.",
+      "location": "West Dennis, Massachusets, USA"
+    },
+    "job3": {
+      "position": "AI/ML engineer",
+      "company": "Mesonify",
+      "duration": "01/2025 - 05/2025",
+      "description": "Vývoj AI modelov a dátová analýza pre Výrobné riadiace systémy",
+      "location": "Brno, Česká Republika"
+    },
+    "job2": {
+      "position": "Summer Work & Travel Program",
+      "company": "Billy's by the Bay",
+      "duration": "06/2024 - 09/2024",
+      "description": "Summer work and travel program v USA, gastro.",
+      "location": "Greenport, New York, USA"
+    },
+    "job1": {
+      "position": "Výskum v rámci univerzity",
+      "company": "VUT",
+      "duration": "09/2023 - 02/2024",
+      "description": "Projekt pre vylepšenie vyhľadávania v českých kronikách pomocou umelej inteligencie",
+      "location": "Brno, Česká Republika"
+    }
+  },
+  "education": {
+    "title": "Vzdelanie",
+    "presentLabel": "Súčasnosť",
+    "eduBrnoMasters": {
+      "link": "https://www.fit.vut.cz/.cs",
+      "faculty": "Fakulta informačních technologií, Magisterský stupeň",
+      "school": "VUT",
+      "location": "Brno, Česká Republika",
+      "duration": "09/2023 - Teraz"
+    },
+    "eduNicosia": {
+      "link": "https://www.ucy.ac.cy/?lang=en",
+      "faculty": "Department of Computer Science, Master degree",
+      "school": "University of Cyprus",
+      "location": "Nicosia, Cyprus",
+      "duration": "09/2025 - 12/2025"
+    },
+    "eduBrnoBachelor": {
+      "link": "https://www.fit.vut.cz/.cs",
+      "faculty": "Fakulta informačních technologií, Bakalársky stupeň",
+      "school": "VUT",
+      "location": "Brno, Česká Republika",
+      "duration": "09/2020 - 08/2023"
+    },
+    "eduHlinska": {
+      "faculty": "Stredná škola",
+      "school": "Gymnázium Hlinská 29",
+      "location": "Žilina, Slovenská Republika",
+      "duration": "09/2016 - 05/2020"
+    }
+  },
+  "skills": {
+    "title": "Zručnosti",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "frameworks": "Frameworks",
+    "languages": "Jazyky",
+    "tools": "Nástroje a ďalšie"
+  },
+  "projects": {
+    "title": "Projekty",
+    "project1": {
+      "name": "Zmenárka",
+      "description": "Program pre zmenárne, ktorý sa v súčasnosti používa v dvoch spoločnostiach na Slovensku"
+    },
+    "project2": {
+      "name": "Mobilflex",
+      "description": "Webová stránka pre servis elektronických zariadení"
+    },
+    "project3": {
+      "name": "Learn New Words!",
+      "description": "Webová aplikácia na učenie sa slovnej zásoby cudzích slov"
+    },
+    "project4": {
+      "name": "BSEC Hackhatlon",
+      "description": "Vytvorenie modelu umelej inteligencie pre predikciu dopravy v meste Brno"
+    },
+    "viewProject": "Zobraziť projekt →"
+  },
+  "contact": {
+    "title": "Kontaktujte ma",
+    "description": "Neváhajte ma kontaktovať pre akékoľvek príležitosti alebo spoluprácu.",
+    "email": "Email",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "languages": {
+    "title": "Jazyky",
+    "subtitle": "Priateľské pozdravy.",
+    "note": "Úrovne sú orientačné."
+  },
+  "footer": {
+    "copyright": "Všetky práva vyhradené."
+  }
+}

@@ -1,0 +1,120 @@
+#education {
+  background-color: #f8f9fa;
+}
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.edu-list li {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.edu-list li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.edu-list a {
+  text-decoration: none;
+}
+
+.edu-list a .edu-faculty {
+  text-decoration: underline;
+}
+
+a.education-item {
+  text-decoration: none;
+}
+
+a.education-item h3 {
+  text-decoration: underline;
+}
+
+.education-item {
+  padding: 2rem;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid #3498db;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.education-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.education-item h3 {
+  color: #2c3e50;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.education-item .school {
+  font-weight: 600;
+  color: #3498db;
+  margin-bottom: 0.5rem;
+}
+
+.education-item .location {
+  color: #000;
+}
+
+.education-item .year {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .education-item {
+    padding: 1.5rem;
+  }
+
+  .education-item h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* Compact variant used inside About cards */
+.education-compact h3 {
+  color: #2c3e50;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.education-compact .edu-list {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.education-compact .edu-list li {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.education-compact .edu-faculty {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.education-compact .edu-school {
+  color: #3498db;
+  font-weight: 600;
+}
+
+.education-compact .edu-location {
+  color: #000;
+}
+
+.education-compact .edu-year {
+  color: #7f8c8d;
+  font-style: italic;
+}
