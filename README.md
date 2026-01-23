@@ -22,3 +22,21 @@ Run the pallete: `Cmd` + `Shift` + `P`.
 ```bash
 Developer: Reload Window
 ```
+
+## Deploying to GH pages
+
+1. Edit:
+`vite.config.js` - added `base: "/cv-webpage-react"` after plugins
+
+2. Edit:
+`package.json` - added `"homepage": "https://dzuris.github.io/cv-webpage-react/",` after name
+
+3. Install gh pages
+`npm install gh-pages`
+
+4. Edit `package.json`
+Add `"predeploy": "npm run build"` into scripts.
+Add `"deploy": "gh-pages -d dist"` into scripts.
+
+5. Deploying
+Run `npm run deploy`
