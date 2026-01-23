@@ -13,6 +13,20 @@
     "contact": "Kontakt",
     "languages": "Jazyky"
   },
+  "cv": {
+    "download": "Stiahnuť CV (PDF)",
+    "fields": {
+      "basicInfo": "Základné info",
+      "school": "Škola",
+      "roleCompany": "Pozícia / Spoločnosť",
+      "location": "Lokalita",
+      "duration": "Obdobie",
+      "project": "Projekt",
+      "technologies": "Technológie",
+      "language": "Jazyk",
+      "level": "Úroveň"
+    }
+  },
   "about": {
     "title": "O mne",
     "tagline": "Vývoj čistých, výkonných produktov.",

@@ -13,6 +13,20 @@
     "contact": "Contact",
     "languages": "Languages"
   },
+  "cv": {
+    "download": "Download CV (PDF)",
+    "fields": {
+      "basicInfo": "Basic Info",
+      "school": "School",
+      "roleCompany": "Role / Company",
+      "location": "Location",
+      "duration": "Duration",
+      "project": "Project",
+      "technologies": "Technologies",
+      "language": "Language",
+      "level": "Level"
+    }
+  },
   "about": {
     "title": "About Me",
     "tagline": "Building clean, performant products.",

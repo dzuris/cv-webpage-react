@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import '../styles/Header.css'
+import { generateCvPdf } from '../utils/generateCvPdf'
 
 function Header() {
   const { t, i18n } = useTranslation()
@@ -20,6 +21,10 @@ function Header() {
     setCurrentLang(lng)
   }
 
+  const handleDownload = async () => {
+    await generateCvPdf(t)
+  }
+
   return (
     <header className="header">
       <div className="header-content">
@@ -28,18 +33,23 @@ function Header() {
             <h1 className="name">Adam Dzurilla</h1>
             <p className="title">{t('basicInfo.role')}</p>
           </div>
-          <div className="language-switcher">
-            <button
-              onClick={() => changeLanguage('en')}
-              className={currentLang === 'en' ? 'active' : ''}
-            >
-              EN
-            </button>
-            <button
-              onClick={() => changeLanguage('sk')}
-              className={currentLang === 'sk' ? 'active' : ''}
-            >
-              SK
+          <div className="header-actions">
+            <div className="language-switcher">
+              <button
+                onClick={() => changeLanguage('en')}
+                className={currentLang === 'en' ? 'active' : ''}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => changeLanguage('sk')}
+                className={currentLang === 'sk' ? 'active' : ''}
+              >
+                SK
+              </button>
+            </div>
+            <button className="download-btn" onClick={handleDownload}>
+              {t('cv.download')}
             </button>
           </div>
         </div>
