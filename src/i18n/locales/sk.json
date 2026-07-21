@@ -54,7 +54,7 @@
       "position": "AI/ML engineer",
       "company": "Mesonify",
       "duration": "01/2025 - 05/2025",
-      "description": "Vývoj AI modelov a dátová analýza pre Výrobné riadiace systémy",
+      "description": "Implementácia modelov umelej inteligencie a analýza dát pre systémy riadenia výroby. Okrem toho vývoj webových stránok pomocou Svelte a spolupráca prostredníctvom Gitu a ďalších nástrojov.",
       "location": "Brno, Česká Republika"
     },
     "job2": {
@@ -82,9 +82,16 @@
       "location": "Brno, Česká Republika",
       "duration": "09/2023 - Teraz"
     },
+    "eduPalermo": {
+      "link": "https://www.unipa.it/mobilita/en/",
+      "faculty": "Matematika a Informatika, Magisterský stupeň",
+      "school": "Università degli Studi di Palermo",
+      "location": "Palermo, Taliansko",
+      "duration": "03/2026 - 07/2026"
+    },
     "eduNicosia": {
       "link": "https://www.ucy.ac.cy/?lang=en",
-      "faculty": "Department of Computer Science, Master degree",
+      "faculty": "Department of Computer Science, Magisterský stupeň",
       "school": "University of Cyprus",
       "location": "Nikózia, Cyprus",
       "duration": "09/2025 - 12/2025"

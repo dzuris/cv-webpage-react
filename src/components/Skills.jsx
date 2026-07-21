@@ -28,7 +28,7 @@ function Skills({ compact = false }) {
     {
       id: 5,
       category: t('skills.tools'),
-      skills: ['Git', 'Azure DevOps', 'Azure Portal', 'Tensorflow', 'Pandas', 'NumPy', 'Figma']
+      skills: ['Git', 'Azure DevOps', 'Azure Portal', 'Tensorflow', 'Pandas', 'NumPy', 'Figma', 'DEAP']
     }
   ]
 

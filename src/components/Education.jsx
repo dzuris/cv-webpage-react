@@ -14,6 +14,14 @@ function Education({ compact = false }) {
       duration: t("education.eduBrnoMasters.duration"),
     },
     {
+      id: 5,
+      link: t("education.eduPalermo.link"),
+      faculty: t("education.eduPalermo.faculty"),
+      school: t("education.eduPalermo.school"),
+      location: t("education.eduPalermo.location"),
+      duration: t("education.eduPalermo.duration"),
+    },
+    {
       id: 4,
       link: t("education.eduNicosia.link"),
       faculty: t("education.eduNicosia.faculty"),

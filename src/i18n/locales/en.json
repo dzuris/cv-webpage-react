@@ -55,7 +55,7 @@
       "position": "AI/ML engineer",
       "company": "Mesonify",
       "duration": "01/2025 - 05/2025",
-      "description": "Implementing AI models and data analyzing for Manufacturing Execution Systems",
+      "description": "Implementing AI models and data analysis for Manufacturing Execution Systems. Moreover webpage development using svelte and cooperation through Git and other tools.",
       "location": "Brno, Czech Republic"
     },
     "job2": {
@@ -81,6 +81,13 @@
       "school": "BUT",
       "location": "Brno, Czech Republic",
       "duration": "09/2023 - Present"
+    },
+    "eduPalermo": {
+      "link": "https://www.unipa.it/mobilita/en/",
+      "faculty": "Matematica e Informatica, Master degree",
+      "school": "Università degli Studi di Palermo",
+      "location": "Palermo, Italy",
+      "duration": "03/2026 - 07/2026"
     },
     "eduNicosia": {
       "link": "https://www.ucy.ac.cy/?lang=en",
