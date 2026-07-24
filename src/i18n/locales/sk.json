@@ -53,7 +53,7 @@
     "job3": {
       "position": "AI/ML engineer",
       "company": "Mesonify",
-      "duration": "01/2025 - 05/2025",
+      "duration": "01/2025 - 05/2026",
       "description": "Implementácia modelov umelej inteligencie a analýza dát pre systémy riadenia výroby. Okrem toho vývoj webových stránok pomocou Svelte a spolupráca prostredníctvom Gitu a ďalších nástrojov.",
       "location": "Brno, Česká Republika"
     },
@@ -67,8 +67,8 @@
     "job1": {
       "position": "Výskum v rámci univerzity",
       "company": "VUT",
-      "duration": "09/2023 - 02/2024",
-      "description": "Projekt pre vylepšenie vyhľadávania v českých kronikách pomocou umelej inteligencie",
+      "duration": "09/2023 - 06/2024",
+      "description": "Projekt pre vylepšenie vyhľadávania v českých kronikách pomocou umelej inteligencie a dátovej analýzy",
       "location": "Brno, Česká Republika"
     }
   },
@@ -120,6 +120,10 @@
   },
   "projects": {
     "title": "Projekty",
+    "project5": {
+      "name": "Vysvetliteľnosť modelov generovaných genetickým programovaním v porovnaní s neurónovými sieťami",
+      "description": "Projekt diplomovej práce sa zameriaval na porovnanie dvoch odlišných modelov umelej inteligencie so zameraním na vysvetliteľnosť ich vnútorného fungovania."
+    },
     "project1": {
       "name": "Zmenárka",
       "description": "Program pre zmenárne, ktorý sa v súčasnosti používa v dvoch spoločnostiach na Slovensku"

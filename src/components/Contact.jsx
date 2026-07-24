@@ -11,7 +11,7 @@ function Contact() {
         <p>{t('contact.description')}</p>
         <div className="contact-links">
           <a href="mailto:adamdzurilla19@gmail.com" className="contact-btn">{t('contact.email')}</a>
-          <a href="www.linkedin.com/in/adam-dzurilla-0953a5238" target="_blank" rel="noopener noreferrer" className="contact-btn">{t('contact.linkedin')}</a>
+          <a href="https://linkedin.com/in/adam-dzurilla-0953a5238" target="_blank" rel="noopener noreferrer" className="contact-btn">{t('contact.linkedin')}</a>
           <a href="https://github.com/dzuris" target="_blank" rel="noopener noreferrer" className="contact-btn">{t('contact.github')}</a>
         </div>
       </div>
