@@ -36,14 +36,7 @@ function Education({ compact = false }) {
       school: t("education.eduBrnoBachelor.school"),
       location: t("education.eduBrnoBachelor.location"),
       duration: t("education.eduBrnoBachelor.duration"),
-    },
-    {
-      id: 1,
-      faculty: t("education.eduHlinska.faculty"),
-      school: t("education.eduHlinska.school"),
-      location: t("education.eduHlinska.location"),
-      duration: t("education.eduHlinska.duration"),
-    },
+    }
   ];
 
   if (compact) {

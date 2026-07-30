@@ -47,28 +47,36 @@
       "position": "Summer Work & Travel Program",
       "company": "Hospitality Group",
       "duration": "05/2025 - 08/2025",
-      "description": "Summer work and travel program v USA, gastro.",
+      "description": ["Summer work and travel program v USA, gastro."],
       "location": "West Dennis, Massachusets, USA"
     },
     "job3": {
       "position": "AI/ML engineer",
       "company": "Mesonify",
-      "duration": "01/2025 - 05/2026",
-      "description": "Implementácia modelov umelej inteligencie a analýza dát pre systémy riadenia výroby. Okrem toho vývoj webových stránok pomocou Svelte a spolupráca prostredníctvom Gitu a ďalších nástrojov.",
+      "duration": "01/2025 - 05/2025",
+      "description": [
+        "**Vytvoril prediktívne modely umelej inteligencie** integrované do systémov pre riadenie výroby (MES) s cieľom optimalizovať prevádzkovú efektívnosť.",
+        "**Viedol komplexný vývoj produktov**, pričom aplikácie prechádzal od počiatočnej architektúry systému až po nasadenie.",
+        "**Vykonával predspracovanie údajov a prieskumnú analýzu údajov (EDA)** s cieľom vyčistiť nespracované súbory údajov a zlepšiť presnosť následných modelov.",
+        "**Vyvíjal komponenty používateľského rozhrania front-endu a rozhrania API back-endu**, čím prispieval k základným aplikačným modulom a zlepšoval celkovú funkčnosť systému.",
+        "**Architektúroval a spravoval databázy NoSQL v reálnom čase** pomocou Firebase pre bezpečné ukladanie údajov a synchronizáciu v reálnom čase."
+      ],
       "location": "Brno, Česká Republika"
     },
     "job2": {
       "position": "Summer Work & Travel Program",
       "company": "Billy's by the Bay",
       "duration": "06/2024 - 09/2024",
-      "description": "Summer work and travel program v USA, gastro.",
+      "description": ["Summer work and travel program v USA, gastro."],
       "location": "Greenport, New York, USA"
     },
     "job1": {
       "position": "Výskum v rámci univerzity",
       "company": "VUT",
       "duration": "09/2023 - 06/2024",
-      "description": "Projekt pre vylepšenie vyhľadávania v českých kronikách pomocou umelej inteligencie a dátovej analýzy",
+      "description": [
+        "**Navrhol som vyhľadávacie riešenie riadené umelou inteligenciou** využívajúce analýzu údajov na zlepšenie vyhľadávania informácií v historických českých kronikách."
+      ],
       "location": "Brno, Česká Republika"
     }
   },
@@ -102,19 +110,15 @@
       "school": "VUT",
       "location": "Brno, Česká Republika",
       "duration": "09/2020 - 08/2023"
-    },
-    "eduHlinska": {
-      "faculty": "Stredná škola",
-      "school": "Gymnázium Hlinská 29",
-      "location": "Žilina, Slovenská Republika",
-      "duration": "09/2016 - 05/2020"
     }
   },
   "skills": {
     "title": "Zručnosti",
     "frontend": "Frontend",
     "backend": "Backend",
-    "frameworks": "Frameworks",
+    "programming": "Programovanie",
+    "aiml": "AI/ML",
+    "frameworks": "Frameworky",
     "languages": "Jazyky",
     "tools": "Nástroje a ďalšie"
   },

@@ -41,8 +41,23 @@
 }
 
 .experience-item .description {
+  list-style: none;   /* remove default dots */
   color: #555;
   line-height: 1.6;
+}
+
+.experience-item .description li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.experience-item .description li::before {
+  content: "▸"; /* change this symbol */
+  position: absolute;
+  left: 0;
+  color: #555; /* subtle professional color */
+  font-size: 0.9rem;
 }
 
 @media (max-width: 768px) {

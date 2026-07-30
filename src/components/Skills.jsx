@@ -5,30 +5,40 @@ function Skills({ compact = false }) {
   const { t } = useTranslation()
 
   const skillCategories = [
+    // {
+    //   id: 1,
+    //   category: t('skills.frontend'),
+    //   skills: ['React', 'JavaScript']
+    // },
+    // {
+    //   id: 2,
+    //   category: t('skills.backend'),
+    //   skills: ['ASP.NET Core', 'Flask', 'Firebase', 'MongoDB', 'SQL']
+    // },
+    // {
+    //   id: 3,
+    //   category: t('skills.languages'),
+    //   skills: ['C#', 'Python', 'Kotlin']
+    // },
+    // {
+    //   id: 4,
+    //   category: t('skills.frameworks'),
+    //   skills: ['.NET MAUI', 'Selenium']
+    // },
     {
-      id: 1,
-      category: t('skills.frontend'),
-      skills: ['React', 'Svelte', 'Vue.js', 'JavaScript', 'HTML/CSS', 'Bootstrap']
+      id: 6,
+      category: t('skills.programming'),
+      skills: ['Python, C#', 'JavaScript', 'React', 'Selenium', 'SQL', 'MongoDB']
     },
     {
-      id: 2,
-      category: t('skills.backend'),
-      skills: ['ASP.NET Core', 'Flask', 'Firebase', 'MongoDB', 'SQL']
-    },
-    {
-      id: 3,
-      category: t('skills.languages'),
-      skills: ['C#', 'C++', 'Python', 'C']
-    },
-    {
-      id: 4,
-      category: t('skills.frameworks'),
-      skills: ['.NET MAUI', 'Selenium']
+      id: 7,
+      category: t('skills.aiml'),
+      skills: ['Tensorflow', 'Pandas', 'NumPy', 'DEAP', 'scikit-learn', 'SHAP', 'LIME']
     },
     {
       id: 5,
       category: t('skills.tools'),
-      skills: ['Git', 'Azure DevOps', 'Azure Portal', 'Tensorflow', 'Pandas', 'NumPy', 'Figma', 'DEAP']
+      skills: ['Git', 'Linux', 'Azure', 'CI/CD', 'Docker', 'Figma']
     }
   ]
 
