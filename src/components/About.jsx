@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import '../styles/About.css'
 import Education from './Education'
 import Skills from './Skills'
+import me from '../assets/images/me.avif';
 
 function About() {
   const { t } = useTranslation()
@@ -39,7 +40,8 @@ function About() {
       <div className="container">
         <h2>{t('about.title')}</h2>
         <div className="about-hero card">
-          <div className="avatar" aria-hidden="true" />
+          {/* <div className="avatar" aria-hidden="true" /> */}
+          <img className="avatar" src={me} alt="Image of me" />
           <div>
             <h3 className="about-name">Bc. Adam Dzurilla</h3>
             <p className="about-role">{t('basicInfo.role')}</p>

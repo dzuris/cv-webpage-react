@@ -18,10 +18,6 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  /* background: linear-gradient(135deg, #2c3e50, #3498db); */
-  background-image: url('../assets/images/me.jpeg');
-  background-size: cover;
-  background-position: center;
 }
 
 .about-name {
