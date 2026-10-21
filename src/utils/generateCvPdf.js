@@ -1,287 +1,329 @@
 import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
-import { languageData } from '../data/languages'
+import { languageData, levelToPercent } from '../data/languages'
+import {
+  contact,
+  educationKeys,
+  experienceKeys,
+  getExperienceBullets,
+  projects,
+  skillCategories
+} from '../data/cv'
+import photoUrl from '../assets/images/me.avif'
 
 const FONT_NAME = 'NotoSans'
 const FONT_FILE = 'NotoSans-Regular.ttf'
-const FONT_URL = `${import.meta.env.BASE_URL}/fonts/${FONT_FILE}` // served from public/fonts
-const PHOTO_URL = `${import.meta.env.BASE_URL}/me.jpeg`
+// Served from public/fonts; subset to Latin, Latin Extended and Cyrillic (see docs/performance.md)
+const FONT_URL = `${import.meta.env.BASE_URL}fonts/${FONT_FILE}`
+
+// Same palette as the website
+const COLORS = {
+  primary: [44, 62, 80],
+  accent: [52, 152, 219],
+  accentLight: [133, 193, 233],
+  text: [51, 51, 51],
+  muted: [127, 140, 141],
+  track: [236, 240, 241],
+  white: [255, 255, 255]
+}
+
+// A4 in millimetres
+const PAGE = { width: 210, height: 297, margin: 16 }
+const HEADER_HEIGHT = 44
+const PHOTO_SIZE = 30
+const CONTENT_WIDTH = PAGE.width - 2 * PAGE.margin
+const FOOTER_SPACE = 12
+
+const lineHeight = (fontSize) => fontSize * 0.3528 * 1.35
+const stripMarkdown = (text) => text.replace(/\*\*/g, '')
+const stripProtocol = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 async function ensureFont(doc) {
-  // Check if font is already added
   if (doc.getFontList()?.[FONT_NAME]) return
 
   const res = await fetch(FONT_URL)
   if (!res.ok) throw new Error('Font not found at ' + FONT_URL)
 
   const blob = await res.blob()
-  
-  // Convert Blob directly to base64 safely without corrupting binary data
+
+  // Convert Blob to base64 without corrupting binary data
   const base64 = await new Promise((resolve, reject) => {
     const reader = new FileReader()
-    reader.onloadend = () => {
-      // Remove the 'data:font/ttf;base64,' prefix
-      const result = reader.result.split(',')[1] 
-      resolve(result)
-    }
+    reader.onloadend = () => resolve(reader.result.split(',')[1])
     reader.onerror = reject
     reader.readAsDataURL(blob)
   })
 
-  // Add font file to jsPDF Virtual File System
   doc.addFileToVFS(FONT_FILE, base64)
-  
-  // Register font: parameters are (filename, fontName, fontStyle, encoding)
-  // Specifying 'Identity-H' or standard encoding ensures Unicode mapping works properly
   doc.addFont(FONT_FILE, FONT_NAME, 'normal')
 }
 
-async function addPhoto(doc) {
-  const res = await fetch(PHOTO_URL)
-  if (!res.ok) return
-
-  const blob = await res.blob()
-
-  // 1. Create an Image object and load the Blob
+// jsPDF can't embed AVIF, so the browser decodes it and a canvas renders a round
+// JPEG on the header colour (JPEG has no transparency, the band colour stands in for it)
+async function loadHeaderPhoto() {
   const img = new Image()
-  const objectUrl = URL.createObjectURL(blob)
-  
-  await new Promise((resolve, reject) => {
-    img.onload = resolve
-    img.onerror = reject
-    img.src = objectUrl
-  })
-
-  // 2. Render onto a Canvas to strip EXIF orientation & normalize rotation
-  const canvas = document.createElement('canvas')
-  canvas.width = img.naturalWidth
-  canvas.height = img.naturalHeight
-  
-  const ctx = canvas.getContext('2d')
-  ctx.drawImage(img, 0, 0)
-  
-  // Clean up object URL memory
-  URL.revokeObjectURL(objectUrl)
-
-  // Export normalized image data from canvas
-  const normalizedImageData = canvas.toDataURL('image/jpeg', 0.9)
-
-  // 3. Preserve Aspect Ratio
-  const maxDimension = 28 // target width/max constraint
-  const aspectRatio = img.naturalWidth / img.naturalHeight
-
-  let finalWidth, finalHeight
-  if (aspectRatio >= 1) {
-    // Landscape or Square
-    finalWidth = maxDimension
-    finalHeight = maxDimension / aspectRatio
-  } else {
-    // Portrait
-    finalHeight = maxDimension
-    finalWidth = maxDimension * aspectRatio
+  try {
+    await new Promise((resolve, reject) => {
+      img.onload = resolve
+      img.onerror = reject
+      img.src = photoUrl
+    })
+  } catch {
+    return null
   }
 
-  // Position calculation
-  const pageWidth = doc.internal.pageSize.getWidth()
-  const margin = 14
-  const x = pageWidth - margin - finalWidth
-  const y = 14
+  const side = Math.min(img.naturalWidth, img.naturalHeight)
+  const border = side * 0.04
+  const canvas = document.createElement('canvas')
+  canvas.width = side
+  canvas.height = side
+  const ctx = canvas.getContext('2d')
 
-  doc.addImage(normalizedImageData, 'JPEG', x, y, finalWidth, finalHeight)
+  ctx.fillStyle = `rgb(${COLORS.primary.join(',')})`
+  ctx.fillRect(0, 0, side, side)
+
+  ctx.save()
+  ctx.beginPath()
+  ctx.arc(side / 2, side / 2, side / 2 - border, 0, Math.PI * 2)
+  ctx.clip()
+  ctx.drawImage(
+    img,
+    (img.naturalWidth - side) / 2,
+    (img.naturalHeight - side) / 2,
+    side,
+    side,
+    0,
+    0,
+    side,
+    side
+  )
+  ctx.restore()
+
+  ctx.lineWidth = border
+  ctx.strokeStyle = '#fff'
+  ctx.beginPath()
+  ctx.arc(side / 2, side / 2, side / 2 - border / 2, 0, Math.PI * 2)
+  ctx.stroke()
+
+  return canvas.toDataURL('image/jpeg', 0.92)
 }
 
 export async function generateCvPdf(t) {
-  const doc = new jsPDF()
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' })
   await ensureFont(doc)
-  await addPhoto(doc)
+  const photo = await loadHeaderPhoto()
 
   doc.setFont(FONT_NAME, 'normal')
-  const marginX = 14
-  let cursorY = 16
-  const sectionGap = 8
+  const { margin } = PAGE
+  const right = margin + CONTENT_WIDTH
+  let y = 0
 
-  const addSectionTitle = (title) => {
-    doc.setFontSize(14)
-    doc.text(title, marginX, cursorY)
-    cursorY += 6
+  const setColor = (color) => doc.setTextColor(...color)
+
+  const ensureSpace = (height) => {
+    if (y + height > PAGE.height - FOOTER_SPACE) {
+      doc.addPage()
+      y = margin
+    }
   }
 
-  const addKeyValueTable = (rows) => {
-    autoTable(doc, {
-      startY: cursorY,
-      body: rows,
-      theme: 'plain',
-      styles: { fontSize: 11, font: FONT_NAME, cellPadding: 2, lineColor: [220, 220, 220], lineWidth: 0.1 },
-      columnStyles: { 0: { fontStyle: 'bold' } }
+  const write = (text, { size = 9.5, color = COLORS.text, x = margin, width = CONTENT_WIDTH, gap = 0 } = {}) => {
+    doc.setFontSize(size)
+    setColor(color)
+    const lh = lineHeight(size)
+    for (const line of doc.splitTextToSize(text, width)) {
+      ensureSpace(lh)
+      doc.text(line, x, y, { baseline: 'top' })
+      y += lh
+    }
+    y += gap
+  }
+
+  const link = (text, url, x, size) => {
+    doc.text(text, x, y, { baseline: 'top' })
+    doc.link(x, y, doc.getTextWidth(text), lineHeight(size), { url })
+  }
+
+  const sectionTitle = (title) => {
+    ensureSpace(22) // keep the title with at least the start of its first entry
+    y += 3
+    doc.setFontSize(11.5)
+    setColor(COLORS.accent)
+    doc.setCharSpace(0.4)
+    doc.text(title.toUpperCase(), margin, y, { baseline: 'top' })
+    doc.setCharSpace(0)
+    y += lineHeight(11.5) + 0.5
+    doc.setDrawColor(...COLORS.accent)
+    doc.setLineWidth(0.4)
+    doc.line(margin, y, right, y)
+    y += 4
+  }
+
+  // Title (left) and date (right), a coloured subtitle, then optional body, bullets and link
+  const entry = ({ title, subtitle, date, body, bullets = [], url }) => {
+    doc.setFontSize(9)
+    const dateWidth = date ? doc.getTextWidth(date) + 4 : 0
+    doc.setFontSize(11)
+    const titleLines = doc.splitTextToSize(title, CONTENT_WIDTH - dateWidth)
+    ensureSpace(titleLines.length * lineHeight(11) + lineHeight(9.5) + 2)
+
+    if (date) {
+      doc.setFontSize(9)
+      setColor(COLORS.muted)
+      doc.text(date, right, y + 0.6, { baseline: 'top', align: 'right' })
+    }
+    write(title, { size: 11, color: COLORS.primary, width: CONTENT_WIDTH - dateWidth })
+    if (subtitle) write(subtitle, { size: 9.5, color: COLORS.accent, gap: 1 })
+    if (body) write(body, { gap: 0.5 })
+
+    for (const bullet of bullets) {
+      const lh = lineHeight(9.5)
+      ensureSpace(lh)
+      doc.setFillColor(...COLORS.accent)
+      doc.circle(margin + 1.2, y + lh * 0.42, 0.55, 'F')
+      write(stripMarkdown(bullet), { x: margin + 4, width: CONTENT_WIDTH - 4 })
+    }
+
+    if (url) {
+      ensureSpace(lineHeight(8.5))
+      doc.setFontSize(8.5)
+      setColor(COLORS.accent)
+      link(stripProtocol(url), url, margin, 8.5)
+      y += lineHeight(8.5)
+    }
+    y += 3.5
+  }
+
+  // Header band
+  doc.setFillColor(...COLORS.primary)
+  doc.rect(0, 0, PAGE.width, HEADER_HEIGHT, 'F')
+  doc.setFillColor(...COLORS.accent)
+  doc.rect(0, HEADER_HEIGHT, PAGE.width, 1.2, 'F')
+  if (photo) {
+    doc.addImage(photo, 'JPEG', right - PHOTO_SIZE, (HEADER_HEIGHT - PHOTO_SIZE) / 2, PHOTO_SIZE, PHOTO_SIZE)
+  }
+  const headerTextWidth = CONTENT_WIDTH - PHOTO_SIZE - 6
+  y = 11
+  write(t('basicInfo.nameWithDegree'), { size: 24, color: COLORS.white, width: headerTextWidth })
+  write(t('basicInfo.role'), { size: 13, color: COLORS.accentLight, width: headerTextWidth, gap: 1 })
+  write(t('about.tagline'), { size: 10, color: COLORS.track, width: headerTextWidth })
+
+  // Contact strip, wrapping onto a new line when it runs out of width
+  y = HEADER_HEIGHT + 6
+  const contactItems = [
+    { text: t('basicInfo.location') },
+    { text: contact.email, url: `mailto:${contact.email}` },
+    { text: stripProtocol(contact.linkedin), url: contact.linkedin },
+    { text: stripProtocol(contact.github), url: contact.github },
+    { text: stripProtocol(contact.webpage), url: contact.webpage }
+  ]
+  const separator = '  ·  '
+  doc.setFontSize(9)
+  let x = margin
+  contactItems.forEach((item, i) => {
+    const width = doc.getTextWidth(item.text)
+    if (i > 0) {
+      const separatorWidth = doc.getTextWidth(separator)
+      if (x + separatorWidth + width > right) {
+        x = margin
+        y += lineHeight(9)
+      } else {
+        setColor(COLORS.muted)
+        doc.text(separator, x, y, { baseline: 'top' })
+        x += separatorWidth
+      }
+    }
+    setColor(item.url ? COLORS.accent : COLORS.text)
+    if (item.url) link(item.text, item.url, x, 9)
+    else doc.text(item.text, x, y, { baseline: 'top' })
+    x += width
+  })
+  y += lineHeight(9) + 3
+
+  sectionTitle(t('experience.title'))
+  for (const key of experienceKeys) {
+    entry({
+      title: t(`experience.${key}.position`),
+      subtitle: `${t(`experience.${key}.company`)} · ${t(`experience.${key}.location`)}`,
+      date: t(`experience.${key}.duration`),
+      bullets: getExperienceBullets(t, key)
     })
-    cursorY = doc.lastAutoTable.finalY + sectionGap
   }
 
-  const addTable = ({ head, body }) => {
-    autoTable(doc, {
-      startY: cursorY,
-      head,
-      body,
-      styles: { fontSize: 11, font: FONT_NAME, cellPadding: 2 },
-      headStyles: { fillColor: [240, 240, 240], textColor: 30, fontStyle: 'bold', font: FONT_NAME },
-      columnStyles: { 0: { cellWidth: 'auto' } },
-      theme: 'grid'
+  sectionTitle(t('education.title'))
+  for (const key of educationKeys) {
+    entry({
+      title: t(`education.${key}.faculty`),
+      subtitle: `${t(`education.${key}.school`)} · ${t(`education.${key}.location`)}`,
+      date: t(`education.${key}.duration`)
     })
-    cursorY = doc.lastAutoTable.finalY + sectionGap
   }
 
-  // Header
-  doc.setFontSize(18)
-  doc.text(t('basicInfo.nameWithDegree', { defaultValue: t('basicInfo.shortName') }), marginX, cursorY)
-  cursorY += 8
-  doc.setFontSize(12)
-  doc.text(t('basicInfo.role'), marginX, cursorY)
-  cursorY += 6
-  doc.text(t('about.tagline'), marginX, cursorY)
-  cursorY += sectionGap
+  sectionTitle(t('projects.title'))
+  for (const project of projects) {
+    entry({
+      title: t(`projects.${project.key}.name`),
+      subtitle: project.technologies.join(' · '),
+      body: t(`projects.${project.key}.description`),
+      url: project.link
+    })
+  }
 
-  // Basic info
-  addSectionTitle(t('cv.fields.basicInfo'))
-  addKeyValueTable([
-    [t('about.locationLabel'), t('basicInfo.location')],
-    [t('about.emailLabel'), t('basicInfo.email')],
-    [t('about.roleLabel'), t('basicInfo.role')]
-  ])
+  sectionTitle(t('skills.title'))
+  const labelWidth = 34
+  for (const category of skillCategories) {
+    doc.setFontSize(9.5)
+    const lines = doc.splitTextToSize(category.skills.join(' · '), CONTENT_WIDTH - labelWidth)
+    const lh = lineHeight(9.5)
+    ensureSpace(lh * lines.length)
+    setColor(COLORS.primary)
+    doc.text(t(`skills.${category.key}`), margin, y, { baseline: 'top' })
+    setColor(COLORS.text)
+    lines.forEach((line, i) => doc.text(line, margin + labelWidth, y + i * lh, { baseline: 'top' }))
+    y += lh * lines.length + 1.5
+  }
+  y += 2
 
-  // Education
-  const education = [
-    {
-      faculty: t('education.eduBrnoMasters.faculty'),
-      school: t('education.eduBrnoMasters.school'),
-      location: t('education.eduBrnoMasters.location'),
-      duration: t('education.eduBrnoMasters.duration')
-    },
-    {
-      faculty: t('education.eduPalermo.faculty'),
-      school: t('education.eduPalermo.school'),
-      location: t('education.eduPalermo.location'),
-      duration: t('education.eduPalermo.duration')
-    },
-    {
-      faculty: t('education.eduNicosia.faculty'),
-      school: t('education.eduNicosia.school'),
-      location: t('education.eduNicosia.location'),
-      duration: t('education.eduNicosia.duration')
-    },
-    {
-      faculty: t('education.eduBrnoBachelor.faculty'),
-      school: t('education.eduBrnoBachelor.school'),
-      location: t('education.eduBrnoBachelor.location'),
-      duration: t('education.eduBrnoBachelor.duration')
-    },
-    {
-      faculty: t('education.eduHlinska.faculty'),
-      school: t('education.eduHlinska.school'),
-      location: t('education.eduHlinska.location'),
-      duration: t('education.eduHlinska.duration')
+  // Languages as a three-column grid of level bars, mirroring the website cards
+  sectionTitle(t('languages.title'))
+  const columns = 3
+  const columnWidth = CONTENT_WIDTH / columns
+  const barWidth = columnWidth - 6
+  const rowHeight = 11
+  languageData.forEach((lang, i) => {
+    const column = i % columns
+    if (column === 0) {
+      if (i > 0) y += rowHeight
+      ensureSpace(rowHeight)
     }
-  ]
+    const colX = margin + column * columnWidth
 
-  addSectionTitle(t('education.title'))
-  addTable({
-    head: [[t('cv.fields.school'), t('cv.fields.location'), t('cv.fields.duration')]],
-    body: education.map((edu) => [
-      `${edu.faculty} — ${edu.school}`,
-      edu.location,
-      edu.duration
-    ])
+    doc.setFontSize(10)
+    setColor(COLORS.primary)
+    doc.text(lang.label, colX, y, { baseline: 'top' })
+    doc.setFontSize(8.5)
+    setColor(COLORS.muted)
+    doc.text(lang.level, colX + barWidth, y + 0.5, { baseline: 'top', align: 'right' })
+
+    const barY = y + 5.6
+    doc.setFillColor(...COLORS.track)
+    doc.roundedRect(colX, barY, barWidth, 1.6, 0.8, 0.8, 'F')
+    doc.setFillColor(...COLORS.accent)
+    doc.roundedRect(colX, barY, (barWidth * levelToPercent(lang.level)) / 100, 1.6, 0.8, 0.8, 'F')
   })
 
-  // Experience
-  const experiences = [
-    {
-      position: t('experience.job4.position'),
-      description: t('experience.job4.description'),
-      company: t('experience.job4.company'),
-      duration: t('experience.job4.duration'),
-      location: t('experience.job4.location')
-    },
-    {
-      position: t('experience.job3.position'),
-      description: t('experience.job3.description'),
-      company: t('experience.job3.company'),
-      duration: t('experience.job3.duration'),
-      location: t('experience.job3.location')
-    },
-    {
-      position: t('experience.job2.position'),
-      description: t('experience.job2.description'),
-      company: t('experience.job2.company'),
-      duration: t('experience.job2.duration'),
-      location: t('experience.job2.location')
-    },
-    {
-      position: t('experience.job1.position'),
-      description: t('experience.job1.description'),
-      company: t('experience.job1.company'),
-      duration: t('experience.job1.duration'),
-      location: t('experience.job1.location')
-    }
-  ]
-
-  addSectionTitle(t('experience.title'))
-  addTable({
-    head: [[t('cv.fields.roleCompany'), t('cv.fields.location'), t('cv.fields.duration')]],
-    body: experiences.map((exp) => [
-      `${exp.position} — ${exp.company}\n\n- ${exp.description}`,
-      exp.location,
-      exp.duration
-    ])
-  })
-
-  // Projects
-  const projects = [
-    {
-      name: t('projects.project1.name'),
-      description: t('projects.project1.description'),
-      technologies: ['.NET MAUI', 'SQL']
-    },
-    {
-      name: t('projects.project2.name'),
-      description: t('projects.project2.description'),
-      technologies: ['HTML/CSS', 'JavaScript']
-    },
-    {
-      name: t('projects.project3.name'),
-      description: t('projects.project3.description'),
-      technologies: ['React', 'MongoDB', 'JavaScript']
-    },
-    {
-      name: t('projects.project4.name'),
-      description: t('projects.project4.description'),
-      technologies: ['Python', 'TensorFlow', 'Random Forest', 'Gradient Boosting Regressor']
-    }
-  ]
-
-  addSectionTitle(t('projects.title'))
-  addTable({
-    head: [[t('cv.fields.project'), t('cv.fields.technologies')]],
-    body: projects.map((project) => [
-      `${project.name} — ${project.description}`,
-      project.technologies.join(', ')
-    ])
-  })
-
-  // Contact
-  addSectionTitle(t('contact.title'))
-  addKeyValueTable([
-    [t("contact.webpage"), 'https://dzuris.github.io/cv-webpage-react/'],
-    [t('contact.email'), 'adamdzurilla19@gmail.com'],
-    [t('contact.linkedin'), 'linkedin.com/in/adam-dzurilla-0953a5238'],
-    [t('contact.github'), 'github.com/dzuris']
-  ])
-
-  // Languages
-  addSectionTitle(t('languages.title'))
-  addTable({
-    head: [[t('cv.fields.language'), t('cv.fields.level')]],
-    body: languageData.map((lang) => [lang.label, lang.level])
-  })
+  // Footer on every page
+  const pageCount = doc.getNumberOfPages()
+  for (let page = 1; page <= pageCount; page++) {
+    doc.setPage(page)
+    const footerY = PAGE.height - 8
+    doc.setDrawColor(...COLORS.track)
+    doc.setLineWidth(0.3)
+    doc.line(margin, footerY - 3, right, footerY - 3)
+    doc.setFontSize(8)
+    setColor(COLORS.muted)
+    doc.text(t('basicInfo.nameWithDegree'), margin, footerY, { baseline: 'top' })
+    doc.text(`${page} / ${pageCount}`, right, footerY, { baseline: 'top', align: 'right' })
+  }
 
   doc.save('adam-dzurilla-cv.pdf')
 }
