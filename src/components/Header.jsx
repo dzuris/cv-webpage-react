@@ -1,28 +1,28 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import '../styles/Header.css'
-import { generateCvPdf } from '../utils/generateCvPdf'
+import { saveLanguage } from '../i18n/config'
+
+// jsPDF is ~600 KB, so the generator is fetched only when the visitor shows intent to download
+const loadPdfGenerator = () => import('../utils/generateCvPdf')
 
 function Header() {
   const { t, i18n } = useTranslation()
-  const [currentLang, setCurrentLang] = useState(i18n.language || 'en')
-
-  useEffect(() => {
-    const savedLang = localStorage.getItem('language')
-    if (savedLang && savedLang !== i18n.language) {
-      i18n.changeLanguage(savedLang)
-      setCurrentLang(savedLang)
-    }
-  }, [i18n])
+  const [generating, setGenerating] = useState(false)
 
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng)
-    localStorage.setItem('language', lng)
-    setCurrentLang(lng)
+    saveLanguage(lng)
   }
 
   const handleDownload = async () => {
-    await generateCvPdf(t)
+    setGenerating(true)
+    try {
+      const { generateCvPdf } = await loadPdfGenerator()
+      await generateCvPdf(t)
+    } finally {
+      setGenerating(false)
+    }
   }
 
   return (
@@ -30,31 +30,37 @@ function Header() {
       <div className="header-content">
         <div className="header-top">
           <div>
-            <h1 className="name">Adam Dzurilla</h1>
+            <h1 className="name">{t('basicInfo.shortName')}</h1>
             <p className="title">{t('basicInfo.role')}</p>
           </div>
           <div className="header-actions">
             <div className="language-switcher">
-              <button
-                onClick={() => changeLanguage('en')}
-                className={currentLang === 'en' ? 'active' : ''}
-              >
-                EN
-              </button>
-              <button
-                onClick={() => changeLanguage('sk')}
-                className={currentLang === 'sk' ? 'active' : ''}
-              >
-                SK
-              </button>
+              {['en', 'sk'].map((lng) => (
+                <button
+                  key={lng}
+                  onClick={() => changeLanguage(lng)}
+                  className={i18n.language === lng ? 'active' : ''}
+                  aria-pressed={i18n.language === lng}
+                >
+                  {lng.toUpperCase()}
+                </button>
+              ))}
             </div>
-            <button className="download-btn" onClick={handleDownload}>
+            <button
+              className="download-btn"
+              onClick={handleDownload}
+              onPointerEnter={loadPdfGenerator}
+              onFocus={loadPdfGenerator}
+              disabled={generating}
+              aria-busy={generating}
+            >
               {t('cv.download')}
             </button>
           </div>
         </div>
         <nav className="nav">
           <a href="#about">{t('nav.about')}</a>
+          <a href="#experience">{t('nav.experience')}</a>
           <a href="#projects">{t('nav.projects')}</a>
           <a href="#contact">{t('nav.contact')}</a>
           <a href="#languages">{t('nav.languages')}</a>
