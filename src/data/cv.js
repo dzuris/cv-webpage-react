@@ -7,7 +7,7 @@ export const BIRTH_DATE = '2000-10-07'
 export const educationKeys = ['eduBrnoMasters', 'eduPalermo', 'eduNicosia', 'eduBrnoBachelor']
 
 // Keys under `experience.*` in the locale files, newest first
-export const experienceKeys = ['job3', 'job1']
+export const experienceKeys = ['jobAdastra', 'job3', 'job1']
 
 // Description bullets of an experience entry; may be empty
 export function getExperienceBullets(t, key) {

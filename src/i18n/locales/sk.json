@@ -1,10 +1,10 @@
 {
   "basicInfo": {
     "shortName": "Adam Dzurilla",
-    "nameWithDegree": "Bc. Adam Dzurilla",
-    "location": "Brno, Česká republika",
+    "nameWithDegree": "Ing. Adam Dzurilla",
+    "location": "Praha, Česká republika",
     "email": "adamdzurilla19@gmail.com",
-    "role": "Študent, Vývojár"
+    "role": "AI inžinier"
   },
   "nav": {
     "about": "O mne",
@@ -37,6 +37,13 @@
   },
   "experience": {
     "title": "Skúsenosti",
+    "jobAdastra": {
+      "position": "AI Engineer",
+      "company": "Adastra",
+      "duration": "2026 - Teraz",
+      "description": [],
+      "location": "Praha, Česká republika"
+    },
     "job3": {
       "position": "AI/ML engineer",
       "company": "Mesonify",
@@ -67,7 +74,7 @@
       "faculty": "Fakulta informačních technologií, Magisterský stupeň",
       "school": "VUT",
       "location": "Brno, Česká republika",
-      "duration": "09/2023 - Teraz"
+      "duration": "09/2023 - 08/2026"
     },
     "eduPalermo": {
       "link": "https://www.unipa.it/mobilita/en/",
