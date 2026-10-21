@@ -7,8 +7,8 @@
     "role": "Student, Developer"
   },
   "nav": {
-    "home": "Home",
     "about": "About",
+    "experience": "Experience",
     "projects": "Projects",
     "contact": "Contact",
     "languages": "Languages"
@@ -16,15 +16,7 @@
   "cv": {
     "download": "Download CV (PDF)",
     "fields": {
-      "basicInfo": "Basic Info",
-      "school": "School",
-      "roleCompany": "Role / Company",
-      "location": "Location",
-      "duration": "Duration",
-      "project": "Project",
-      "technologies": "Technologies",
-      "language": "Language",
-      "level": "Level"
+      "basicInfo": "Basic Info"
     }
   },
   "about": {
@@ -40,40 +32,23 @@
       "ownership": "Ownership",
       "continuousLearning": "Continuous Learning",
       "cleanCode": "Clean Code"
-    }
+    },
+    "strengthsTitle": "Strengths"
   },
   "experience": {
     "title": "Experience",
-    "job4": {
-      "position": "Summer Work & Travel Program",
-      "company": "Hospitality Group",
-      "duration": "05/2025 - 08/2025",
-      "description": [
-        "Summer work and travel program in United States, hospitality."
-      ],
-      "location": "West Dennis, Massachusets, USA"
-    },
     "job3": {
       "position": "AI/ML engineer",
       "company": "Mesonify",
       "duration": "01/2025 - 05/2025",
       "description": [
-        "**Engineered predictive AI models** integrated into Manufacturing Execution Systems (MES) to optimize operational eﬃciency.",
+        "**Engineered predictive AI models** integrated into Manufacturing Execution Systems (MES) to optimize operational efficiency.",
         "**Led end-to-end product development**, taking applications from initial system architecture through to deployment.",
         "**Performed data preprocessing and exploratory data analysis (EDA)** to clean raw datasets and improve downstream model accuracy.",
         "**Developed front-end UI components and back-end APIs**, contributing to core application modules and improving overall system functionality.",
         "**Architected and managed Realtime NoSQL databases** using Firebase for secure data storage and real-time synchronization."
       ],
       "location": "Brno, Czech Republic"
-    },
-    "job2": {
-      "position": "Summer Work & Travel Program",
-      "company": "Billy's by the Bay",
-      "duration": "06/2024 - 09/2024",
-      "description": [
-        "Summer work and travel program in United States, hospitality."
-      ],
-      "location": "Greenport, New York, USA"
     },
     "job1": {
       "position": "Research for the University",
@@ -118,12 +93,8 @@
   },
   "skills": {
     "title": "Skills",
-    "frontend": "Frontend",
-    "backend": "Backend",
     "programming": "Programming",
     "aiml": "AI/ML",
-    "frameworks": "Frameworks",
-    "languages": "Languages",
     "tools": "Tools & Others"
   },
   "projects": {
@@ -155,8 +126,7 @@
     "description": "Feel free to reach out to me for any opportunities or collaborations.",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "webpage": "Webpage"
+    "github": "GitHub"
   },
   "languages": {
     "title": "Languages",

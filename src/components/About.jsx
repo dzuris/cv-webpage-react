@@ -2,29 +2,17 @@ import { useTranslation } from 'react-i18next'
 import '../styles/About.css'
 import Education from './Education'
 import Skills from './Skills'
-import me from '../assets/images/me.avif';
+import { BIRTH_DATE, calculateAge } from '../data/cv'
+import me from '../assets/images/me.avif'
 
 function About() {
   const { t } = useTranslation()
 
-  const calculateAge = (birthDate) => {
-    const today = new Date();
-    const birth = new Date(birthDate);
-    let age = today.getFullYear() - birth.getFullYear();
-    const monthDiff = today.getMonth() - birth.getMonth();
-
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-      age--;
-    }
-
-    return age;
-  }
-
   const basicInfo = [
-    { label: 'about.locationLabel', value: 'basicInfo.location' },
-    { label: 'about.emailLabel', value: 'basicInfo.email' },
-    { label: 'about.roleLabel', value: 'basicInfo.role' },
-    { label: 'about.ageLabel', value: calculateAge('2000-10-07') }
+    { label: 'about.locationLabel', value: t('basicInfo.location') },
+    { label: 'about.emailLabel', value: t('basicInfo.email') },
+    { label: 'about.roleLabel', value: t('basicInfo.role') },
+    { label: 'about.ageLabel', value: calculateAge(BIRTH_DATE) }
   ]
 
   const strengths = [
@@ -40,45 +28,52 @@ function About() {
       <div className="container">
         <h2>{t('about.title')}</h2>
         <div className="about-hero card">
-          {/* <div className="avatar" aria-hidden="true" /> */}
-          <img className="avatar" src={me} alt="Image of me" />
+          {/* Explicit size prevents layout shift; the source is 192px for 2x screens */}
+          <img
+            className="avatar"
+            src={me}
+            alt={t('basicInfo.nameWithDegree')}
+            width="96"
+            height="96"
+            decoding="async"
+            fetchPriority="high"
+          />
           <div>
-            <h3 className="about-name">Bc. Adam Dzurilla</h3>
+            <h3 className="about-name">{t('basicInfo.nameWithDegree')}</h3>
             <p className="about-role">{t('basicInfo.role')}</p>
             <p className="about-tagline">{t('about.tagline')}</p>
           </div>
         </div>
 
         <div className="about-grid">
+          <div className="card">
+            <h3>{t('cv.fields.basicInfo')}</h3>
+            <dl className="info-list">
+              {basicInfo.map((item) => (
+                <div key={item.label} className="info-row">
+                  <dt>{t(item.label)}</dt>
+                  <dd>{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
-            <div className="card">
-              <h3>Basic Info</h3>
-              <dl className="info-list">
-                {basicInfo.map((item) => (
-                  <div key={item.label} className="info-row">
-                    <dt>{t(`${item.label}`)}</dt>
-                    <dd>{t(`${item.value}`)}</dd>
-                  </div>
-                ))}
-              </dl>
+          <div className="card">
+            <h3>{t('about.strengthsTitle')}</h3>
+            <div className="badges">
+              {strengths.map((s) => (
+                <span key={s.label} className="badge">
+                  <span className="badge-icon" aria-hidden="true">{s.icon}</span>
+                  {t(s.label)}
+                </span>
+              ))}
             </div>
-
-            <div className="card">
-              <h3>Strengths</h3>
-              <div className="badges">
-                {strengths.map((s) => (
-                  <span key={s.label} className="badge">
-                    <span className="badge-icon" aria-hidden="true">{s.icon}</span>
-                    {t(`${s.label}`)}
-                  </span>
-                ))}
-              </div>
-            </div>
+          </div>
         </div>
 
         <div className="about-subsections">
-          <div className="card compact"><Education compact /></div>
-          <div className="card compact"><Skills compact /></div>
+          <div className="card compact"><Education /></div>
+          <div className="card compact"><Skills /></div>
         </div>
       </div>
     </section>

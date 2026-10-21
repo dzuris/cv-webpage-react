@@ -2,13 +2,13 @@
   "basicInfo": {
     "shortName": "Adam Dzurilla",
     "nameWithDegree": "Bc. Adam Dzurilla",
-    "location": "Brno, Česká Republika",
+    "location": "Brno, Česká republika",
     "email": "adamdzurilla19@gmail.com",
     "role": "Študent, Vývojár"
   },
   "nav": {
-    "home": "Domov",
     "about": "O mne",
+    "experience": "Skúsenosti",
     "projects": "Projekty",
     "contact": "Kontakt",
     "languages": "Jazyky"
@@ -16,15 +16,7 @@
   "cv": {
     "download": "Stiahnuť CV (PDF)",
     "fields": {
-      "basicInfo": "Základné info",
-      "school": "Škola",
-      "roleCompany": "Pozícia / Spoločnosť",
-      "location": "Lokalita",
-      "duration": "Obdobie",
-      "project": "Projekt",
-      "technologies": "Technológie",
-      "language": "Jazyk",
-      "level": "Úroveň"
+      "basicInfo": "Základné info"
     }
   },
   "about": {
@@ -38,18 +30,13 @@
       "problemSolving": "Riešenie problémov",
       "teamCollaboration": "Spolupráca",
       "ownership": "Proaktivita",
-      "continuousLearning": "Učenlivosť"
-    }
+      "continuousLearning": "Učenlivosť",
+      "cleanCode": "Čistý kód"
+    },
+    "strengthsTitle": "Silné stránky"
   },
   "experience": {
     "title": "Skúsenosti",
-    "job4": {
-      "position": "Summer Work & Travel Program",
-      "company": "Hospitality Group",
-      "duration": "05/2025 - 08/2025",
-      "description": ["Summer work and travel program v USA, gastro."],
-      "location": "West Dennis, Massachusets, USA"
-    },
     "job3": {
       "position": "AI/ML engineer",
       "company": "Mesonify",
@@ -61,14 +48,7 @@
         "**Vyvíjal komponenty používateľského rozhrania front-endu a rozhrania API back-endu**, čím prispieval k základným aplikačným modulom a zlepšoval celkovú funkčnosť systému.",
         "**Architektúroval a spravoval databázy NoSQL v reálnom čase** pomocou Firebase pre bezpečné ukladanie údajov a synchronizáciu v reálnom čase."
       ],
-      "location": "Brno, Česká Republika"
-    },
-    "job2": {
-      "position": "Summer Work & Travel Program",
-      "company": "Billy's by the Bay",
-      "duration": "06/2024 - 09/2024",
-      "description": ["Summer work and travel program v USA, gastro."],
-      "location": "Greenport, New York, USA"
+      "location": "Brno, Česká republika"
     },
     "job1": {
       "position": "Výskum v rámci univerzity",
@@ -77,17 +57,16 @@
       "description": [
         "**Navrhol som vyhľadávacie riešenie riadené umelou inteligenciou** využívajúce analýzu údajov na zlepšenie vyhľadávania informácií v historických českých kronikách."
       ],
-      "location": "Brno, Česká Republika"
+      "location": "Brno, Česká republika"
     }
   },
   "education": {
     "title": "Vzdelanie",
-    "presentLabel": "Súčasnosť",
     "eduBrnoMasters": {
       "link": "https://www.fit.vut.cz/.cs",
       "faculty": "Fakulta informačních technologií, Magisterský stupeň",
       "school": "VUT",
-      "location": "Brno, Česká Republika",
+      "location": "Brno, Česká republika",
       "duration": "09/2023 - Teraz"
     },
     "eduPalermo": {
@@ -108,18 +87,14 @@
       "link": "https://www.fit.vut.cz/.cs",
       "faculty": "Fakulta informačních technologií, Bakalársky stupeň",
       "school": "VUT",
-      "location": "Brno, Česká Republika",
+      "location": "Brno, Česká republika",
       "duration": "09/2020 - 08/2023"
     }
   },
   "skills": {
     "title": "Zručnosti",
-    "frontend": "Frontend",
-    "backend": "Backend",
     "programming": "Programovanie",
     "aiml": "AI/ML",
-    "frameworks": "Frameworky",
-    "languages": "Jazyky",
     "tools": "Nástroje a ďalšie"
   },
   "projects": {
@@ -151,8 +126,7 @@
     "description": "Neváhajte ma kontaktovať pre akékoľvek príležitosti alebo spoluprácu.",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "webpage": "Webová stránka"
+    "github": "GitHub"
   },
   "languages": {
     "title": "Jazyky",
