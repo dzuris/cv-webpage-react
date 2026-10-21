@@ -1,24 +1,24 @@
 #experience {
-  background-color: white;
+  background-color: #f8f9fa;
 }
 
 .experience-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 
 .experience-item {
   padding: 2rem;
-  background-color: #f8f9fa;
+  background-color: white;
   border-left: 4px solid #3498db;
-  border-radius: 4px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
 }
 
 .experience-item:hover {
-  transform: translateX(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
 .experience-item h3 {
@@ -62,7 +62,7 @@
 
 @media (max-width: 768px) {
   .experience-item {
-    padding: 1.5rem;
+    padding: 1.25rem;
   }
 
   .experience-item h3 {
@@ -70,36 +70,3 @@
   }
 }
 
-/* Compact variant used inside About cards */
-.experience-compact h3 {
-  color: #2c3e50;
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-}
-
-.experience-compact .exp-list {
-  display: grid;
-  gap: 0.4rem;
-  list-style: none;
-  padding: 0;
-}
-
-.experience-compact .exp-list li {
-  color: #555;
-  font-size: 0.9rem;
-}
-
-.experience-compact .exp-position {
-  color: #2c3e50;
-  font-weight: 600;
-}
-
-.experience-compact .exp-company {
-  color: #3498db;
-  font-weight: 600;
-}
-
-.experience-compact .exp-duration {
-  color: #7f8c8d;
-  font-style: italic;
-}

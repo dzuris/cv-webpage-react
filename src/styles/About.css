@@ -2,10 +2,6 @@
   background-color: white;
 }
 
-#about .container {
-  max-width: 1000px;
-}
-
 .about-hero {
   display: grid;
   grid-template-columns: 96px 1fr;
@@ -18,6 +14,7 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
+  object-fit: cover;
 }
 
 .about-name {
@@ -46,13 +43,6 @@
 .card.compact {
   padding: 0.75rem 1rem;
   box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-}
-
-.about-text p {
-  font-size: 1.1rem;
-  color: #555;
-  margin-bottom: 1.5rem;
-  line-height: 1.8;
 }
 
 .about-grid {
@@ -107,8 +97,21 @@
 }
 
 @media (max-width: 768px) {
-  .about-text p {
-    font-size: 1rem;
+  .card {
+    padding: 1rem;
+  }
+
+  .about-hero {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .about-name {
+    font-size: 1.3rem;
   }
 
   .about-grid {

@@ -3,10 +3,9 @@
 }
 
 .languages-subtitle {
-  text-align: center;
   color: #7f8c8d;
-  margin-top: -0.25rem;
-  margin-bottom: 1rem;
+  margin-top: -1rem;
+  margin-bottom: 1.5rem;
 }
 
 .languages-grid {
@@ -44,7 +43,7 @@
 }
 
 .hello-pill {
-  display: inline-block;
+  justify-self: start;
   background: #f0f6ff;
   color: #1f5fbf;
   border: 1px solid #e0efff;
@@ -82,8 +81,8 @@
 }
 
 .languages-note {
-  text-align: center;
   color: #7f8c8d;
+  font-size: 0.9rem;
   margin-top: 1rem;
 }
 
